@@ -1,0 +1,508 @@
+<!DOCTYPE HTML>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aspek Matematika dalam Rumah Adat Luwu</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+    <style>
+        /* Gaya Global */
+        :root {
+            --color-primary: #007bff;
+            --color-dark: #121212;
+            --color-light: #f4f4f4;
+            --color-text-light: #e0e0e0;
+            --color-text-muted: #aaaaaa;
+            --color-bg-card: #1e1e1e;
+            --color-accent-formula: #ffaa00;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-dark);
+            color: var(--color-text-light);
+            transition: background-color 0.3s;
+        }
+
+        /* Struktur Kontainer */
+        .shell {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* Header dan Summary */
+        header {
+            background-color: var(--color-bg-card);
+            border-bottom: 2px solid var(--color-primary);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin-top: 0;
+            font-size: 2.2em;
+            color: white;
+            letter-spacing: 1px;
+        }
+        .muted { /* Menggunakan class 'muted' sesuai struktur HTML awal */
+            font-size: 1em;
+            margin-top: 15px;
+            padding: 0 5%;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        /* Isi Artikel */
+        .content {
+            background-color: var(--color-bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .content h2 {
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            color: var(--color-primary);
+            font-size: 1.8em;
+        }
+        .content h3 {
+            margin-top: 30px;
+            color: var(--color-text-light);
+            font-size: 1.4em;
+            border-left: 4px solid var(--color-text-muted);
+            padding-left: 10px;
+        }
+        .content h4 { /* Sub-Sub Bagian: Contoh Perhitungan */
+            margin-top: 25px;
+            color: var(--color-text-light);
+            font-size: 1.1em;
+            text-decoration: underline;
+        }
+
+        /* Formula dan Kode */
+        .math-formula pre, .pre-code {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-left: 5px solid #126d2b; /* Warna aksen berbeda untuk formula */
+            margin: 20px 0;
+            overflow-x: auto;
+            border-radius: 4px;
+            color: #dcdcdc;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+          /* Style tambahan untuk MathJax (LaTeX) di dalam block */
+        .math-formula .math-display {
+            display: block;
+            text-align: center;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        
+        /* Formula dan Kode */
+        .math-formula, .pre-code {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-left: 5px solid #ffaa00; /* Warna aksen berbeda untuk formula */
+            margin: 20px 0;
+            overflow-x: auto;
+            border-radius: 4px;
+            color: #dcdcdc;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        /* Gambar dan Panorama */
+        figure {
+            margin: 30px 0;
+            text-align: center;
+        }
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+        figcaption {
+            font-style: italic;
+            font-size: 0.9em;
+            color: var(--color-text-muted);
+            margin-top: 10px;
+        }
+        .mini-panorama1, .mini-panorama2, .mini-panorama3, .mini-panorama4 {
+            width: 100%;
+            height: 400px;
+            margin: 20px 0;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #333; /* Fallback background */
+        }
+
+        /* Tabel Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+        table h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            border-left: none;
+            padding-left: 0;
+            color: var(--color-text-light);
+            text-align: left;
+        }
+        th, td {
+            border: 1px solid #333; /* Menggelapkan border agar sesuai dark mode */
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #007bbfe0; /* Menggunakan warna primary dengan transparansi */
+            font-weight: bold;
+            text-align: center;
+            color: white;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #2a2a2a; /* Latar belakang baris genap yang lebih gelap */
+        }
+        tbody tr:nth-child(odd) {
+            background-color: var(--color-bg-card);
+        }
+
+        /* List Styling */
+        ul {
+            list-style: disc;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .math-formula ul { /* Styling list di dalam formula */
+             list-style: none;
+             margin-left: 0;
+             padding-left: 0;
+        }
+
+        /* Link dan Footer */
+        .page-actions {
+            margin: 20px 0;
+            text-align: left;
+        }
+        .page-actions a {
+            color: var(--color-primary);
+            text-decoration: none;
+            padding: 8px 15px;
+            border: 1px solid var(--color-primary);
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .page-actions a:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: var(--color-text-muted);
+            font-size: 0.85em;
+        }
+        .bibliography {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .bibliography li {
+            margin-bottom: 10px;
+            /* Indentasi gantung (hanging indent) untuk format APA */
+            text-indent: -25px;
+            padding-left: 25px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ETNOMATEMATIKA PADA RUMAH ADAT LUWU</h1>
+        <div class="muted">Mempelajari keterkaitan antara desain dan struktur matematika dalam arsitektur Rumah Adat Luwu. Di sini kita akan membahas konsep geometri dan rumus-rumus yang digunakan dalam pembuatan struktur bangunan ini.</div>
+    </header>
+
+    <div class="shell">
+        <div class="page-actions">
+            <a class="back-home" href="index.html">← Kembali ke Beranda</a>
+        </div>
+        <div class="content">
+            <h2>1. PENDAHULUAN</h2>
+            <h3>1.A Latar Belakang</h3>
+            <p>Rumah Adat Langkanae adalah bangunan tradisional masyarakat Bugis di Luwu yang memiliki tiga tingkatan berbentuk segi empat, dikenal dengan konsep sulapa eppa yang melambangkan empat unsur alam: tanah, air, api, dan udara. Struktur rumah ini mencerminkan filosofi kehidupan dan keterhubungan alam. Rumah ini terdiri dari tiga bagian utama yaitu dunia atas (rakkeang) sebagai tempat penyimpanan, dunia tengah (ale bola) tempat aktivitas sehari-hari, dan dunia bawah (awa bola). Pada asalnya, rumah ini adalah istana raja Luwu dan hanya orang bangsawan yang boleh masuk ke dalamnya. Walaupun kini berubah fungsi menjadi objek wisata budaya, desain dan nilai estetika khas Rumah Adat Langkanae tetap dilestarikan sebagai lambang budaya dan kearifan lokal masyarakat Bugis Luwu.</p>
+            <figure>
+                <img src="assets/images/img33.jpg" alt="Ilustrasi Rumah Adat Luwu" />
+                <figcaption>Visualisasi Rumah Adat Luwu yang menonjolkan struktur panggung tinggi yang kokoh dengan tiang-tiang kayu besar sebagai penyangga. Atap limasan bertingkat dengan warna merah mencuri perhatian dan memberikan kesan megah. Tangga utama yang lebar dan terbuka mengundang pengunjung untuk naik ke bagian utama rumah. Elemen jendela dan ventilasi kayu dengan ornamen khas memperlihatkan detail artistik budaya Bugis. Keseluruhan bangunan menyatu harmonis dengan lingkungan sekitar, memancarkan keanggunan dan nilai tradisional yang kuat.</figcaption>
+            </figure>
+
+            <h3>1.B Rumusan Masalah</h3>
+            <p>1. Bagaimana konsep-konsep geometri digunakan dalam struktur Rumah Adat Langkanae Luwu?<p>
+            <p>2. Bagaimana bentuk simetri dan keseimbangan terlihat dalam elemen arsitektur Rumah Adat Langkanae Luwu?</p>
+            <p>3. Bagaimana proporsi dan skala diterapkan dalam desain Rumah Adat Langkanae Luwu?</p>
+            <p>4. Bagaimana pola dan ornamen ukiran pada Rumah Adat Langkanae mencerminkan konsep matematis dalam pola?</p>
+            <p>5. Bagaimana konsep kesebangunan dan perbandingan ukuran diterapkan dalam berbagai bagian Rumah Adat Langkanae?</p>
+
+            <h2>2. ASPEK UTAMA MATEMATIKA DALAM ARSITEKTUR RUMAH ADAT LANGKANAE</h2>
+            <p>Aspek utama matematika yang tampak dalam arsitektur Rumah Adat Langkanae di Benteng Somba Opu, yaitu geometri, simetri, proporsi, pola, dan kesebangunan.</p>
+
+            <h3>2.A Aspek Geometri dalam Desain Rumah Adat Luwu</h3>
+            <p>Bentuk dan struktur Rumah Adat Langkanae menampilkan penerapan konsep geometri yang kuat. Setiap bagian arsitektur seperti atap, tiang, dan tangga mencerminkan bentuk-bentuk bangun datar maupun bangun ruang. Geometri menjadi dasar utama dalam proses konstruksi tradisional, baik dalam menentukan ukuran, bentuk, maupun sudut kemiringan. Hal ini menunjukkan bahwa masyarakat Luwu secara intuitif telah menerapkan prinsip-prinsip matematika dalam membangun rumah adat yang fungsional dan estetis.</p>
+
+            <h4>Contoh Panorama 360°</h4>
+            <p>Memutar panorama berikut membantu memvisualisasikan bagaimana bagian depan rumah adat Luwu terasa ketika berada di dalamnya. Gunakan pointer atau sentuhan untuk menelusuri seluruh ruangan.</p>
+            <div class="mini-panorama1">
+                <div id="mini-panorama1"></div>
+            </div>
+
+            <h4>Contoh Penghitungan Luas Segitiga Sama Kaki</h4>
+            <div class="math-formula">
+            <p>Untuk menghitung luas segitiga sama kaki, kita dapat menggunakan rumus luas segitiga:</p>
+                <div class="math-display">
+                <pre><code>L = 1/2 * a * t</code></pre>
+                </div> 
+
+                <p>Dimana:</p>
+                <ul>
+                    <li><strong>L</strong> = Luas Segitiga</li>
+                    <li><strong>a</strong> = Alas</li>
+                    <li><strong>t</strong> = Tinggi (jarak dari puncak ke dasar)</li>
+                </ul>
+
+            <p>Misalnya, jika alas atap adalah 6 meter, tinggi 6 meter, maka:</p>
+            <div class="math-display">
+            <pre class="pre-code"><code>L = 1/2 * 6 * 6 = 18 meter kuadrat</code></pre>
+            </div>
+            <p>Dengan demikian, luas segitiga sama kaki adalah 18 meter kuadrat. Ini adalah contoh aplikasi geometri untuk menghitung luas di bagian atap Luwu.</p>
+            </div>
+            
+            <h3>2.B Aspek Simetri dan Keseimbangan Struktur dalam Rumah Adat Luwu</h3>
+            <p>Rumah Adat Langkanae memiliki susunan elemen yang memperlihatkan prinsip simetri, baik secara horizontal maupun vertikal. Simetri ini bukan hanya berfungsi estetika, tetapi juga menegaskan konsep keseimbangan dan harmoni yang dijunjung tinggi dalam budaya Luwu. Keseimbangan antarbagian bangunan mencerminkan nilai kesetaraan dalam kehidupan sosial serta keseimbangan antara manusia dan alam.</p>
+
+            <h4>Contoh Panorama 360°</h4>
+            <p>Memutar panorama berikut membantu memvisualisasikan bagaimana tiang penyangga rumah adat Luwu terasa ketika berada di dalamnya. Gunakan pointer atau sentuhan untuk menelusuri seluruh ruangan.</p>
+            <div class="mini-panorama2">
+                <div id="mini-panorama2"></div>
+            </div>
+
+            <h4>Contoh Simetri dalam Struktur Tata Letak Tiang Penyangga </h4>
+            <div class="math-formula">
+            <p>Untuk mendesain jarak antar tiang penyangga agar seimbang, kita dapat menggunakan konsep simetri. Dengan menggunakan rumus simetri, kita bisa mengetahui keseimbangan tiang agar tetap simetris di kedua sisi.</p>
+            <div class="math-display">
+                <pre><code>Jarak tiang ke-i dari sumbu tengah ke sisi kiri = Jarak tiang ke-i dari sumbu tengah ke sisi kanan.</code></pre>
+            </div>
+
+            <p>Misalnya, jika jarak tiang 1 ke tiang 2 ke sisi kiri adalah 2 meter dan jarak tiang 3 ke tiang 4 ke sisi kanan adalah 2 meter, maka keseimbangan tiang adalah:</p>
+                <div class="math-display">
+                <pre class="pre-code"><code>2 = 2</code></pre>
+                </div>
+            <p>Dengan demikian, keseimbangan tiang agar tetap simetris di kedua sisi haruslah berjarak sama.</p>
+            </div>
+
+            <h3>2.C Aspek Proporsi dan Skala dalam Rumah Adat Luwu</h3>
+            <p>Proporsi pada Rumah Adat Langkanae terlihat dari keseimbangan ukuran antara tinggi, lebar, dan panjang bangunan. Para pengrajin tradisional memiliki kepekaan dalam menjaga rasio tersebut agar rumah tampak kokoh dan proporsional. Prinsip proporsi ini juga menunjukkan pemahaman matematis masyarakat Luwu terhadap perbandingan dan harmoni bentuk, yang secara turun-temurun dijaga dalam konstruksi rumah adat.</p>
+            
+            <table>
+                <h4>Tabel 2.C Aspek Proporsi dan Skala pada Rumah Adat Langkanae</h4>
+                <thead>
+                    <tr>
+                        <th>Unsur Arsitektur</th>
+                        <th>Fungsi</th>
+                        <th>Karakteristik Matematis / Arsitektural</th>
+                        <th>Makna Filosofis dan Budaya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ruang Utama (Ale Bola)</td>
+                        <td>Ruang untuk aktivitas keluarga dan upacara adat.</td>
+                        <td>Rasio panjang-lebar ruang &plusmn; 2:1, mencerminkan proporsi harmonis.</td>
+                        <td>Menunjukkan keseimbangan sosial dan kesederhanaan dalam kehidupan.</td>
+                    </tr>
+                    <tr>
+                        <td>Tinggi Tiang dan Lebar Lantai (Ruang Utama)</td>
+                        <td>Menentukan stabilitas dan keseimbangan rumah panggung.</td>
+                        <td>Rasio tinggi tiang: lebar rumah sekitar 1:2, menunjukkan proporsi struktural.</td>
+                        <td>Melambangkan stabilitas, keharmonisan, dan kesetaraan fungsi ruang.</td>
+                    </tr>
+                    <tr>
+                        <td>Ukuran Anak Tangga</td>
+                        <td>Menentukan kenyamanan langkah.</td>
+                        <td>Ukuran anak tangga dibuat seragam dan proporsional, menerapkan konsep perbandingan aritmetika.</td>
+                        <td>Melambangkan keseragaman dan keteraturan dalam hidup bermasyarakat.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Contoh Proporsi dan Skala Ukuran Anak Tangga </h4>
+            <div class="math-formula">
+            <p>Untuk mendesain ukuran anak tangga agar seimbang, kita dapat menggunakan konsep perbandingan aritmatika anak tangga. Dengan menggunakan rumus keseimbangan dan sudut nyaman, kita bisa mengetahui hubungan antara tinggi dan lebar tapak yang menghasilkan sudut kemiringan yang ideal:</p>
+                <div class="math-display">
+                <pre><code>K = (2 * r) + t</code></pre>
+                </div>
+                <p>Dimana:</p>
+                <ul>
+                    <li><strong>K</strong> = Nilai konstan yang idealnya berada di kisaran 60 cm hingga 65 cm. Kisaran ini mencerminkan panjang langkah normal manusia di permukaan datar.</li>
+                    <li><strong>r</strong> = Tinggi injakan (vertikal) anak tangga.</li>
+                    <li><strong>t</strong> = Lebar tapak (horizontal) anak tangga.</li>
+                </ul>
+                <div class="math-display">
+                <pre><code>L = r + t</code></pre>
+                </div>
+                <p>Dimana:</p>
+                <ul>
+                    <li><strong>L</strong> = Nilai konstan yang idealnya berada di kisaran 40 cm hingga 46 cm.</li>
+                </ul>
+
+            <p>Misalnya, jika tinggi injakan adalah 15 cm dan lebar tapak adalah 30 cm, maka keseimbangan tiang adalah:</p>
+                <div class="math-display">
+                <pre class="pre-code"><code>K = (2 * 15) + 30 = 60 cm</code></pre>
+                <pre class="pre-code"><code>L = 15 + 30 = 45 cm</code></pre>
+                </div>
+            <p>Dengan demikian, arsitek tradisional Luwu memastikan bahwa tangga yang menghubungkan kolong dengan badan rumah memiliki irama langkah yang konsisten.</p>
+            </div> 
+
+            <h3>2.D Aspek Pola dan Ornamen Ukiran Rumah Adat Luwu</h3>
+            <p>Pola dalam Rumah Adat Langkanae tampak melalui pengulangan bentuk dan motif pada berbagai elemen seperti ukiran, ventilasi, dan susunan lantai. Pola ini tidak hanya memperindah tampilan rumah, tetapi juga mencerminkan penerapan konsep matematika berupa translasi, pengulangan, dan keteraturan. Dalam budaya Luwu, pola memiliki makna filosofis tentang kesinambungan hidup dan ketertiban sosial.</p>
+
+            <h4>Contoh Panorama 360°</h4>
+            <p>Memutar panorama berikut membantu memvisualisasikan bagaimana anak tangga dan serambi rumah adat Luwu terasa ketika berada di dalamnya. Gunakan pointer atau sentuhan untuk menelusuri seluruh ruangan.</p>
+            <div class="mini-panorama3">
+                <div id="mini-panorama3"></div>
+            </div>
+
+            <h4>Contoh Penghitungan Ornamen Ukiran pada Serambi</h4>
+            <div class="math-formula">
+            <p>Ornamen ukiran pada serambi memiliki pola berulang berbentuk belah ketupat. Untuk menghitung luas belah ketupat, kita dapat menggunakan rumus luas belah ketupat:</p>
+                <div class="math-display">
+                <pre><code>L = 1/2 * d1 * d2</code></pre>
+                </div>
+                <p>Dimana:</p>
+                <ul>
+                    <li><strong>L</strong> = Luas Belah Ketupat</li>
+                    <li><strong>d1</strong> = diagonal 1</li>
+                    <li><strong>d2</strong> = diagonal 2</li>
+                </ul>
+            
+            <p>Misalnya, jika diagonal 1 adalah 20 centimeter dan diagonal 2 adalah 15 centimeter, maka:</p>
+            <div class="math-display">
+            <pre class="pre-code"><code>L = 1/2 * 20 * 15 = 150 centimeter kuadrat</code></pre>
+            </div>
+            <p>Dengan demikian, luas belah ketupat adalah 150 centimeter kuadrat.</p>
+            </div>
+
+            <h3>2.E Aspek Kesebangunan dan Perbandingan Ukuran Rumah Adat Luwu</h3>
+            <p>Kesebangunan terlihat dari keserupaan bentuk antar elemen arsitektur seperti jendela, pintu, dan tiang dengan ukuran berbeda namun tetap proporsional. Hal ini menunjukkan pemahaman masyarakat terhadap konsep geometri skala dan perbandingan. Secara filosofis, kesebangunan menggambarkan nilai kesetaraan, kerja sama, dan peran yang seimbang dalam kehidupan keluarga maupun adat di Luwu.</p>
+            
+            <h4>Contoh Panorama 360°</h4>
+            <p>Memutar panorama berikut membantu memvisualisasikan bagaimana Rumah Adat Luwu terasa ketika berada di dalamnya. Gunakan pointer atau sentuhan untuk menelusuri seluruh ruangan.</p>
+            <div class="mini-panorama4">
+                <div id="mini-panorama4"></div>
+            </div>
+
+            <h4>Tabel 2.E Aspek Kesebangunan dan Perbandingan Ukuran Rumah Adat Luwu</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Unsur Arsitektur</th>
+                        <th>Fungsi</th>
+                        <th>Karakteristik Matematis / Arsitektural</th>
+                        <th>Makna Filosofis dan Budaya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jendela dan Pintu</td>
+                        <td>Sebagai akses dan penerangan.</td>
+                        <td>Memiliki bentuk persegi panjang serupa, ukuran berbeda; menunjukkan konsep kesebangunan (similarity).</td>
+                        <td>Menunjukkan kesetaraan dan keseimbangan antaranggota keluarga.</td>
+                    </tr>
+                    <tr>
+                        <td>Tiang Penyangga di Ruang Dalam</td>
+                        <td>Menopang beban dan menjaga keseimbangan struktur.</td>
+                        <td>Semua tiang memiliki bentuk identik dengan ukuran berbeda (konsep skala dan kesebangunan geometri).</td>
+                        <td>Melambangkan kerjasama dan peran yang seimbang dalam keluarga dan adat.</td>
+                    </tr>
+                    <tr>
+                        <td>Pembagian Ruang Depan–Tengah–Belakang</td>
+                        <td>Mengatur fungsi sosial ruang rumah.</td>
+                        <td>Setiap ruang memiliki bentuk dasar serupa dengan ukuran berbeda (ruang berskala).</td>
+                        <td>Menggambarkan hierarki sosial dan nilai kesopanan masyarakat Luwu.</td>
+                    </tr>
+                    <tr>
+                        <td>Tangga Depan dan Tangga Belakang</td>
+                        <td>Sebagai akses utama dan jalur keluar rumah yang menghubungkan ruang dalam dan luar.</td>
+                        <td>Memiliki bentuk segitiga siku-siku dengan ukuran anak tangga yang seragam; tangga depan dan belakang memiliki bentuk serupa namun skala berbeda, menunjukkan kesebangunan dan proporsi geometris.</td>
+                        <td>Melambangkan keseimbangan antara dunia luar dan dalam, serta kesederhanaan dan keharmonisan hidup masyarakat Luwu.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2>3. PENUTUP</h2>
+            <h3>3.A Kesimpulan</h3>
+            <p>Kajian etnomatematika pada Rumah Adat Langkanae yang berlokasi di Benteng Somba Opu menunjukkan bahwa arsitektur tradisional masyarakat Luwu memiliki keterkaitan yang erat dengan konsep-konsep matematika. Setiap elemen bangunan mengandung prinsip geometri, simetri, proporsi, pola, dan kesebangunan yang diterapkan secara intuitif oleh para perajin tradisional. Bentuk atap yang menyerupai segitiga dan prisma, susunan tiang yang simetris, ukuran ruang yang proporsional, pola ukiran yang berulang, serta keserupaan bentuk jendela dan pintu memperlihatkan bahwa nilai-nilai matematis hadir secara alami dalam desain arsitektur rumah adat tersebut. Selain berfungsi struktural, unsur-unsur tersebut juga mengandung makna filosofis yang menggambarkan keseimbangan antara manusia, alam, dan Sang Pencipta, serta mencerminkan keteraturan sosial dan spiritual masyarakat Luwu. Dengan demikian, Rumah Adat Langkanae tidak hanya menjadi simbol kebanggaan budaya, tetapi juga bukti konkret bahwa matematika hidup dalam kearifan lokal dan menjadi bagian dari warisan intelektual bangsa.</p>
+            <h3>3.B Saran</h3>
+            <p>Secara keseluruhan, analisis etnomatematika pada Rumah Adat Langkanae Luwu membuktikan bahwa konsep-konsep matematika mulai dari geometri (segitiga dan belah ketupat), simetri, proporsi, hingga kesebangunan merupakan fondasi struktural sekaligus filosofis dari arsitektur tradisional Bugis. Kearifan lokal sulapa eppa tidak hanya menjadi simbol empat unsur alam, tetapi juga cetak biru geometris bagi seluruh denah bangunan. Oleh karena itu, Rumah Adat Langkanae harus dipandang sebagai sumber belajar kontekstual yang kaya. Disarankan agar konsep-konsep matematis yang melekat ini diintegrasikan ke dalam kurikulum pendidikan, sekaligus menjadi dasar ilmiah untuk upaya pelestarian budaya, memastikan bahwa kecerdasan arsitektural leluhur Luwu terus hidup dan menginspirasi generasi masa depan.</p>
+
+            <h2>4. DAFTAR PUSTAKA</h2>
+            <ul class="bibliography">
+                <li>Angraeni, I. (2018). <em>Bentuk dan makna simbolik rumah adat Langkanae Luwu di Kota Palopo</em>. (Skripsi yang tidak dipublikasikan). Universitas Negeri Makassar.</li>
+                <li>Baharuddin, M. R., Yanti, R., & Wafda, A. (2023). Analisis kajian etnomatematika pada bangunan Istana Langkanae. <em>JTMT: Journal Tadris Matematika</em>, <em>4</em>(1), 15–26.</li>
+                <li>Basri, A., & Kurniawan, A. (2020). Nilai estetika dan filosofi rumah adat di Sulawesi Selatan. <em>Jurnal Arsitektur dan Budaya Nusantara</em>, <em>5</em>(2), 77–88.</li>
+                <li>D’Ambrosio, U. (1985). Ethnomathematics and its place in the history and pedagogy of mathematics. <em>For the Learning of Mathematics</em>, <em>5</em>(1), 44–48.</li>
+                <li>Dokumentasi Pribadi. (2025). <em>Foto Rumah Adat Luwu di Benteng Somba Opu, Kota Makassar, Sulawesi Selatan</em>. [Dokumentasi Pribadi].</li>
+                <li>Ernawati, S. (2021). Etnomatematika dalam arsitektur tradisional Bugis-Makassar sebagai sumber belajar matematika. <em>Jurnal Pendidikan dan Pembelajaran Matematika</em>, <em>2</em>(3), 101–112.</li>
+                <li>Herlina, L., & Rahman, S. (2022). Analisis geometri pada struktur rumah adat Bugis dan Makassar. <em>Jurnal Ilmu dan Inovasi Pendidikan Matematika (JIIPM)</em>, <em>3</em>(1), 59–68.</li>
+                <li>Karnelia, T. (2022). <em>Estetika bentuk arsitektural rumah adat Saoraja Langkanae di Palopo</em>. (Skripsi yang tidak dipublikasikan). Universitas Hasanuddin.</li>
+                <li>Lincoln, Y. S., & Guba, E. G. (1985). <em>Naturalistic inquiry</em>. Sage Publications.</li>
+                <li>Miles, M. B., & Huberman, A. M. (1994). <em>Qualitative data analysis: An expanded sourcebook</em>. Sage Publications.</li>
+                <li>Nur, F., & Muthalib, A. (2021). Kajian simetri dan proporsi pada rumah adat Luwu. <em>Jurnal Etnomatematika dan Budaya Nusantara</em>, <em>1</em>(2), 35–46.</li>
+                <li>Rahman, N., & Syamsuddin, S. (2019). Nilai filosofis dalam arsitektur tradisional Bugis-Makassar. <em>Jurnal Arsitektur dan Kebudayaan Nusantara</em>, <em>7</em>(2), 101–112.</li>
+                <li>Rohani, I., & Saleh, M. (2020). Implementasi konsep matematika pada rumah panggung Bugis-Makassar. <em>Prosiding Seminar Nasional Pendidikan Matematika</em>, <em>2</em>(1), 112–119.</li>
+                <li>Spradley, J. P. (1980). <em>Participant observation</em>. Holt, Rinehart and Winston.</li>
+                <li>Suryadinata, R. (2021). <em>Geometri dalam kearifan lokal rumah adat Indonesia</em>. Deepublish.</li>
+                <li>Syam, N. (2020). <em>Kearifan lokal dalam arsitektur tradisional Sulawesi Selatan</em>. Pustaka Lontara.</li>
+                <li>Utami, S. W., & Wahyuni, E. (2022). Pendekatan etnomatematika sebagai inovasi pembelajaran kontekstual di sekolah dasar. <em>Jurnal Pendidikan Matematika Nusantara</em>, <em>8</em>(1), 45–54.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 · Aspek Matematika Rumah Adat Luwu · Dibuat dengan Cinta dan Matematika
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <script>
+        // Fungsi inisialisasi Pannellum
+        function initializePannellum(id, panoramaPath, hfov, pitch, yaw) {
+            pannellum.viewer(id, {
+                type: 'equirectangular',
+                panorama: panoramaPath,
+                autoLoad: true,
+                showZoomCtrl: false,
+                compass: false,
+                hfov: hfov || 110,
+                pitch: pitch || 0,
+                yaw: yaw || 0,
+            });
+        }
+
+        initializePannellum('mini-panorama1', 'assets/360_images/image2.jpg');
+        initializePannellum('mini-panorama2', 'assets/360_images/image21.jpg');
+        initializePannellum('mini-panorama3', 'assets/360_images/image7.jpg', 220, 0, -80);
+        initializePannellum('mini-panorama4', 'assets/360_images/image13.jpg');
+    </script>
+</body>
+</html>

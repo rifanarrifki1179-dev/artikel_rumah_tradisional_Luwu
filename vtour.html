@@ -1,0 +1,705 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tur Virtual Rumah Adat Luwu 0–25 (no loops)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <link rel="stylesheet" href="styles/vtour.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+</head>
+<body>
+<div class="top-bar">
+  <a href="index.html" class="go-home">← Kembali ke Beranda</a>
+  <h3 class="page-title">Tur Virtual Rumah Adat Luwu (Scenes 0 → 25)</h3>
+  <div class="top-bar__actions">
+    <button class="minimap-btn" onclick="showMinimap()">Tampilkan Minimap</button>
+    <button id="toggleDragBtn" class="minimap-btn">Nonaktifkan Drag</button>
+  </div>
+</div>
+
+<!-- Modal Minimap -->
+<div id="minimapModal" class="minimap-modal" onclick="hideMinimap()">
+  <img src="assets/images/minimap.png" alt="Minimap Virtual Tour" class="minimap-img">
+</div>
+
+<div id="panorama"></div>
+<div class="scenes">
+  <!-- Static scene buttons without any loop -->
+  <button onclick="viewer.loadScene('s0')">0</button>
+  <button onclick="viewer.loadScene('s1')">1</button>
+  <button onclick="viewer.loadScene('s2')">2</button>
+  <button onclick="viewer.loadScene('s3')">3</button>
+  <button onclick="viewer.loadScene('s4')">4</button>
+  <button onclick="viewer.loadScene('s5')">5</button>
+  <button onclick="viewer.loadScene('s6')">6</button>
+  <button onclick="viewer.loadScene('s7')">7</button>
+  <button onclick="viewer.loadScene('s8')">8</button>
+  <button onclick="viewer.loadScene('s9')">9</button>
+  <button onclick="viewer.loadScene('s10')">10</button>
+  <button onclick="viewer.loadScene('s11')">11</button>
+  <button onclick="viewer.loadScene('s12')">12</button>
+  <button onclick="viewer.loadScene('s13')">13</button>
+  <button onclick="viewer.loadScene('s14')">14</button>
+  <button onclick="viewer.loadScene('s15')">15</button>
+  <button onclick="viewer.loadScene('s16')">16</button>
+  <button onclick="viewer.loadScene('s17')">17</button>
+  <button onclick="viewer.loadScene('s18')">18</button>
+  <button onclick="viewer.loadScene('s19')">19</button>
+  <button onclick="viewer.loadScene('s20')">20</button>
+  <button onclick="viewer.loadScene('s21')">21</button>
+  <button onclick="viewer.loadScene('s22')">22</button>
+  <button onclick="viewer.loadScene('s23')">23</button>
+  <button onclick="viewer.loadScene('s24')">24</button>
+  <button onclick="viewer.loadScene('s25')">25</button>
+</div>
+
+<script>
+
+  // function renderAlertHotspot(hotSpotDiv, args) {
+  //   hotSpotDiv.classList.add('custom-hotspot');
+
+  //   if (args) {
+  //     const tooltip = document.createElement('span');
+  //     tooltip.textContent = args;
+  //     hotSpotDiv.appendChild(tooltip);
+  //   }
+  // }
+
+  /*
+    // === Generator otomatis hotspot ===
+    // const LAST_SCENE_INDEX = 53;
+    // const scenes = {};
+    // for (let i = 0; i <= LAST_SCENE_INDEX; i += 1) {
+    //   const sceneId = `s${i}`;
+    //   const entry = {
+    //     title: `Spot ${i}`,
+    //     type: "equirectangular",
+    //     panorama: `panos/image${i}.jpg`
+    //   };
+    //   if (i < LAST_SCENE_INDEX) {
+    //     entry.hotSpots = [{
+    //       pitch: 0,
+    //       yaw: 0,
+    //       type: "scene",
+    //       sceneId: `s${i + 1}`,
+    //       text: `Ke Spot ${i + 1}`
+    //     }];
+    //   }
+    //   scenes[sceneId] = entry;
+    // }
+    // var viewer = pannellum.viewer('panorama', {
+    //   "default": {
+    //     "firstScene": "s0",
+    //     "autoLoad": true,
+    //     "showControls": true
+    //   },
+    //   "scenes": scenes
+    // });
+  */
+
+  // === Konfigurasi manual dengan hotspot eksplisit ===
+  var viewer = pannellum.viewer('panorama', {
+    "default": {
+      "firstScene": "s0",
+      "autoLoad": true,
+      "showControls": true
+    },
+    "scenes": {
+      "s0":  { 
+        "title": "Gerbang Masuk ",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image0.jpg",  
+       "hotSpots": [
+          { 
+              "pitch": -10.65, 
+              "yaw": 3, 
+              "type": "scene", 
+              "sceneId": "s1",
+              "text": "Ke Spot 1" 
+          },
+          {
+              "pitch": 3,
+              "yaw": 6,
+              "type": "info",
+              "text":"Rumah Adat Luwu",
+          },
+          {
+              "pitch": -0.55,
+              "yaw": 50.40,
+              "type": "info",
+              "text": "Pohon Pisang",
+          },
+          {
+            "pitch": -1.16,
+            "yaw": -35.75,
+            "type": "info",
+            "text": "Halaman"
+          }] 
+        },
+      "s1":  { 
+        "title": "Halaman Depan",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image1.jpg",  
+        "hotSpots": [
+            {   "pitch": -11.83, 
+                "yaw": -2.91, 
+                "type": "scene", 
+                "sceneId": "s2",  
+                "text": "Ke Spot 2" 
+            },
+            { 
+                "pitch": 5.23,
+                "yaw": 36.30,
+                "type": "info",
+                "text": "Balasuji adalah sejenis pagar bambu dalam acara ritual berbentuk belah ketupat. Terletak pada bagian gapura bangunan sebagai simbol dari empat penjuru dan empat unsur kehidupan (tanah, api, air, dan angin)."
+            },
+            { 
+                "pitch": 17.42,
+                "yaw": -64.47,
+                "type": "info",
+                "text": "Ponrang-Porang terletak di sekeliling bangunan. Nama ponrang berarti nanas karena bentuknya seperti nanas, selain berfungsi sebagai estetika pada desain rumah adat Langkanae, juga berfungsi sebagai tempat pemasangan titik lampu diluar bangunan."
+            }]
+        },
+      "s2":  { 
+        "title": "Beranda Rumah",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image2.jpg",  
+        "hotSpots": [
+            {   "pitch": -11.40, 
+                "yaw": -87.99, 
+                "type": "scene", 
+                "sceneId": "s3",  
+                "text": "Ke Spot 3" 
+            },
+            {   "pitch": -9.42, 
+                "yaw": 37.56, 
+                "type": "scene", 
+                "sceneId": "s5",  
+                "text": "Ke Spot 5" 
+            },
+            {   "pitch": -11.17, 
+                "yaw": -0.11, 
+                "type": "scene", 
+                "sceneId": "s7",  
+                "text": "Ke Spot 7" 
+            },
+            { 
+                "pitch": 4.72,
+                "yaw": 16.95,
+                "type": "info",
+                "text": "Bala Suji adalah simbol suci Luwu, dikenal juga sebagai Sulapa' Eppa', yang melambangkan empat unsur kehidupan (tanah, api, air, dan angin). Bentuknya yang berupa belah ketupat menyerupai huruf <i>Sa</i> pada Aksara Lontara, sebuah huruf yang sangat disakralkan."
+            },
+            { 
+                "pitch": 33.88,
+                "yaw": 12.01,
+                "type": "info",
+                "text": "Lisplank terletak di sekeliling atap untuk menghalau tempias air hujan, terdapat ukiran kanji sebagai bentuk heroklib dari aksara bugis <i>Singkerru mulajaji</i>. Ukiran kanji dengan perpaduan warna merah dan kuning menjadi ciri khas tersendiri dan menambah nilai estetis bangunan rumah adat Langkanae."
+            },
+            { 
+                "pitch": 29.87,
+                "yaw": 14.12,
+                "type": "info",
+                "text": "Ukiran kanji pada lisplank memiliki makna yang tinggi. Ukiran Kanji sama maknanya dengan <i>Singkerru mulajaji</i> yang melambangkan rahasia takdir yang diemban Manurungnge atas amanah Tuhan Yang Maha Kuasa bermakna pengenalan (Pappejeppu) terhadap sifat keabadian Tuhan Yang Maha Kuasa."
+            },
+            { 
+                "pitch": -11.05,
+                "yaw": -42.50,
+                "type": "info",
+                "text": "Bunga"
+            }] 
+        },
+      "s3":  { 
+        "title": "Halaman Samping Kiri",
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image3.jpg",  
+        "hotSpots": [
+            {   "pitch": -5.29, 
+                "yaw": -6.41, 
+                "type": "scene", 
+                "sceneId": "s4",  
+                "text": "Ke Spot 4" 
+            },
+            {
+                "pitch": 20.05,
+                "yaw": 13.81,
+                "type": "info",
+                "text": "Atap (Sambung / Bubungan) memiliki makna sebagai simbol hubungan vertikal manusia dengan Tuhan, serta kebesaran bangsawan Luwu."
+            }] 
+        },
+      "s4":  { 
+        "title": "Tampak Samping Kiri",  
+        "type": "equirectangular", 
+        "pitch": 22.25, 
+        "yaw": 15.70, 
+        "panorama": "assets/360_images/image4.jpg",  
+        "hotSpots": [
+            {   "pitch": -4.24, 
+                "yaw": -14.18, 
+                "type": "scene", 
+                "sceneId": "s20",  
+                "text": "Ke Spot 20" 
+            },
+            {
+                "pitch": 32.32,
+                "yaw": 42.41,
+                "type": "info",
+                "text": "Bentuk utama bangunan melambangkan keteraturan dan keharmonisan hidup masyarakat Luwu."
+            },
+            {
+                "pitch": 33.57,
+                "yaw": -3.37,
+                "type": "info",
+                "text": "Rakkeang, adalah bagian di atas langit-langit (loteng). Biasanya digunakan untuk menyimpan padi, menempatkan anak gadis, dan juga kucing. Ketiganya dianggap mulia (manurung)."
+            },
+            {
+                "pitch": 18.22,
+                "yaw": -3.24,
+                "type": "info",
+                "text": "Ale Bola' disimbolkan sebagai dunia tengah (badan rumah). Ruangan ini berfungsi sebagai tempat tinggal utama dan terbagi menjadi beberapa petak, meliputi ruang khusus untuk Raja dan Permaisuri, ruang penyimpanan benda pusaka, dan ruangan untuk para pejabat."
+            },
+            {
+                "pitch": 2.22,
+                "yaw": -2.53,
+                "type": "info",
+                "text": "Kolong digunakan sebagai tempat beristirahat (atau tempat bersantai)."
+            },
+            {
+                "pitch": 31.543,
+                "yaw": -22.97,
+                "type": "info",
+                "text": "Rumah adat Langkanae terdiri atas tiga bagian, ada kolong (sullu), ale bola, dan palandoang/rakkeang (loteng)"
+            }] 
+        },
+      "s5":  { 
+        "title": "Halaman Samping Kanan",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image5.jpg",  
+        "hotSpots": [
+            {   "pitch": -7.31, 
+                "yaw": 9.46, 
+                "type": "scene", 
+                "sceneId": "s6",  
+                "text": "Ke Spot 6" 
+            }] 
+        },
+      "s6":  { 
+        "title": "Tampak Samping Kanan",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image6.jpg",  
+
+        },
+      "s7":  { 
+        "title": "Tangga Depan",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image7.jpg",  
+        "hotSpots": [
+            {   "pitch": 10.03, 
+                "yaw": 2.15, 
+                "type": "scene", 
+                "sceneId": "s8",  
+                "text": "Ke Spot 8" 
+            },
+            { 
+                "pitch": 0,
+                "yaw": 0,
+                "type": "info",
+                "text": "Tangga terletak di bagian depan dan di belakang bangunan, fungsinya sebagai akses naik dan turun bangunan. Jumlah anak tangga ganjil, tangga utama pada bangunan rumah adat Langkanae terdapat ornamen kayu yang di bentuk menyerupai bola dengan segi delapan."
+            }] 
+        },
+      "s8":  { 
+        "title": "Teras Depan",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image8.jpg",  
+        "hotSpots": [
+            {   "pitch": -18.28, 
+                "yaw": 0.13, 
+                "type": "scene", 
+                "sceneId": "s9",  
+                "text": "Ke Spot 9"  
+            },
+            { 
+                "pitch": 2.15,
+                "yaw": -64.94,
+                "type": "info",
+                "text": "Jendela terletak pada dinding bangunan sebagai sirkulasi udara dan pencahayaan. Pada daun jendela terdapat susunan bilah kayu sehingga menjaga udara tetap masuk kedalam bangunan meskipun dalam keadaan tertutup."
+            },
+            { 
+                "pitch": 19,
+                "yaw": 50.40,
+                "type": "info",
+                "text": "Ponrang-Porang terletak di sekeliling bangunan. Nama ponrang berarti nanas karena bentuknya seperti nanas, selain berfungsi sebagai estetika pada desain rumah adat Langkanae, juga berfungsi sebagai tempat pemasangan titik lampu diluar bangunan."
+            },
+            { 
+                "pitch": -16.39,
+                "yaw": 45.02,
+                "type": "info",
+                "text": "Penyangga di teras depan pintu rumah adat Luwu Langkanae melambangkan kekuatan, perlindungan, dan kehormatan rumah, menjadi batas sakral antara luar dan dalam. Selain menopang struktur fisik rumah, penyangga ini mencerminkan nilai siri’ (harga diri) dan pacce (kepedulian) yang menjadi dasar kehidupan masyarakat Luwu."
+            }] 
+        },
+      "s9":  { 
+        "title": "Pintu Masuk",  
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image9.jpg",  
+        "hotSpots": [
+            {   "pitch": -14.52, 
+                "yaw": -1.12, 
+                "type": "scene", 
+                "sceneId": "s10", 
+                "text": "Ke Spot 10" 
+            }] 
+        },
+      "s10": { 
+        "title": "Ruang Tengah", 
+        "type": "equirectangular", 
+        "pitch": 3.29, 
+        "yaw": -88.85,
+        "panorama": "assets/360_images/image10.jpg", 
+        "hotSpots": [
+            {   "pitch": -16.80, 
+                "yaw": -106.58, 
+                "type": "scene", 
+                "sceneId": "s11", 
+                "text": "Ke Spot 11" 
+            },
+            {   "pitch": -23.32, 
+                "yaw": -42.32, 
+                "type": "scene", 
+                "sceneId": "s13", 
+                "text": "Ke Spot 13" 
+            },
+            {   "pitch": -9.40, 
+                "yaw": -38.86, 
+                "type": "scene", 
+                "sceneId": "s14", 
+                "text": "Ke Spot 14" 
+            },
+            {   "pitch": -5.22, 
+                "yaw": -17.19, 
+                "type": "scene", 
+                "sceneId": "s16", 
+                "text": "Ke Spot 16" 
+            },
+            {
+                "pitch": 3.37,
+                "yaw": -90.55,
+                "type": "info",
+                "text": "Tiang utama atau Posi' Bola terletak di ruangan depan dan melambangkan Pusat Kosmos atau inti semangat kehidupan rumah. Secara simbolis, tiang yang berdiri merepresentasikan laki-laki yang perkasa, sementara wanita yang masuk ke dalam rumah melambangkan kesuburan."
+            }] 
+        },
+      "s11": { 
+        "title": "Ruang Tamu", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image11.jpg", 
+        "hotSpots": [
+            {   "pitch": -34.93, 
+                "yaw": -44.27, 
+                "type": "scene", 
+                "sceneId": "s12", 
+                "text": "Ke Spot 12" 
+            },
+            { 
+                "pitch": -2.73,
+                "yaw": -0.16,
+                "type": "info",
+                "text": "Jendela terletak pada dinding bangunan sebagai sirkulasi udara dan pencahayaan. Pada daun jendela terdapat susunan bilah kayu sehingga menjaga udara tetap masuk kedalam bangunan meskipun dalam keadaan tertutup."
+            }] 
+        },
+      "s12": { 
+        "title": "Ruang Tamu", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image12.jpg", 
+        },
+      "s13": { 
+        "title": "Ruang Tengah", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image13.jpg", 
+        "hotSpots": [
+            {   "pitch": -12.44, 
+                "yaw": 50.31, 
+                "type": "scene", 
+                "sceneId": "s14", 
+                "text": "Ke Spot 14" 
+            },
+            {   "pitch": -10.86, 
+                "yaw": 86.38, 
+                "type": "scene", 
+                "sceneId": "s16", 
+                "text": "Ke Spot 16" 
+            }] 
+        },
+      "s14": { 
+        "title": "Pintu Ruang Tidur", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image14.jpg", 
+        "hotSpots": [
+            {   "pitch": -26.27, 
+                "yaw": 7.68, 
+                "type": "scene", 
+                "sceneId": "s15", 
+                "text": "Ke Spot 15"   
+            }] 
+        },
+      "s15": { 
+        "title": "Ruang Tidur", 
+        "type": "equirectangular",
+        "pitch": -9.16, 
+        "yaw": 85.68,  
+        "panorama": "assets/360_images/image15.jpg", 
+         },
+      "s16": { 
+        "title": "Dapur", 
+        "type": "equirectangular", 
+        "pitch": -12.21, 
+        "yaw": 112.47, 
+        "panorama": "assets/360_images/image16.jpg", 
+        "hotSpots": [
+            {   "pitch": -18.01, 
+                "yaw": 56.88, 
+                "type": "scene", 
+                "sceneId": "s17", 
+                "text": "Ke Spot 17" 
+            }] },
+      "s17": { 
+        "title": "Pintu Belakang", 
+        "type": "equirectangular", 
+        "pitch": -20.65, 
+        "yaw": -1.70, 
+        "panorama": "assets/360_images/image17.jpg", 
+        "hotSpots": [
+            {  "pitch": -29.03, 
+                "yaw": -35.67, 
+                "type": "scene", 
+                "sceneId": "s18", 
+                "text": "Ke Spot 18" 
+            }] 
+        },
+      "s18": { 
+        "title": "Tangga Belakang", 
+        "type": "equirectangular", 
+        "pitch": -35.95, 
+        "yaw": -1.08, 
+        "panorama": "assets/360_images/image18.jpg", 
+        "hotSpots": [
+            {   "pitch": -41.57, 
+                "yaw": -0.07, 
+                "type": "scene", 
+                "sceneId": "s19", 
+                "text": "Ke Spot 19" 
+            },
+            { 
+                "pitch": -52.10,
+                "yaw": -0.57,
+                "type": "info",
+                "text": "Tangga terletak di bagian depan dan di belakang bangunan,yang berjumlah ganjil dan fungsinya sebagai akses naik dan turun bangunan."
+            }] 
+        },
+      "s19": { 
+        "title": "Tangga Belakang", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image19.jpg", 
+        },
+      "s20": { 
+        "title": "Tiang Sudut Depan", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image20.jpg", 
+        "hotSpots": [
+            {   "pitch": -8.18, 
+                "yaw": 1.95, 
+                "type": "scene", 
+                "sceneId": "s21", 
+                "text": "Ke Spot 21" 
+            }] 
+        },
+      "s21": { 
+        "title": "Kolong Rumah", 
+        "type": "equirectangular", 
+        "panorama": "assets/360_images/image21.jpg", 
+        "hotSpots": [
+            {   "pitch": -9.39, 
+                "yaw": -39.56, 
+                "type": "scene", 
+                "sceneId": "s22", 
+                "text": "Ke Spot 22" 
+            }] 
+        },
+      "s22": { 
+        "title": "Samping Belakang", 
+        "type": "equirectangular", 
+        "pitch": -12.40, 
+        "yaw": 0.20, 
+        "panorama": "assets/360_images/image22.jpg", 
+        "hotSpots": [
+            {   "pitch": -28.13, 
+                "yaw": 9.29, 
+                "type": "scene", 
+                "sceneId": "s23", 
+                "text": "Ke Spot 23" 
+            }] 
+        },
+      "s23": { 
+        "title": "Samping Belakang", 
+        "type": "equirectangular", 
+        "pitch": 14.13, 
+        "yaw": 122.67, 
+        "panorama": "assets/360_images/image23.jpg", 
+        "hotSpots": [
+            {   "pitch": 0.95, 
+                "yaw": -173.66, 
+                "type": "scene", 
+                "sceneId": "s24", 
+                "text": "Ke Spot 24" 
+            },
+            { 
+                "pitch": 31.61,
+                "yaw": 124.21,
+                "type": "info",
+                "text": "Ponrang-Porang terletak di sekeliling bangunan. Nama ponrang berarti nanas karena bentuknya seperti nanas, selain berfungsi sebagai estetika pada desain rumah adat Langkanae, juga berfungsi sebagai tempat pemasangan titik lampu diluar bangunan."
+            }] 
+        },
+      "s24": { 
+        "title": "Tampak Samping", 
+        "type": "equirectangular", 
+        "pitch": 16.56, 
+        "yaw": 11.66,
+        "panorama": "assets/360_images/image24.jpg", 
+        "hotSpots": [
+            {   "pitch": -3.96, 
+                "yaw": 96.43, 
+                "type": "scene", 
+                "sceneId": "s25", 
+                "text": "Ke Spot 25" 
+            },
+            { 
+                "pitch": 31.61,
+                "yaw": 124.21,
+                "type": "info",
+                "text": "Ponrang-Porang terletak di sekeliling bangunan. Nama ponrang berarti nanas karena bentuknya seperti nanas, selain berfungsi sebagai estetika pada desain rumah adat Langkanae, juga berfungsi sebagai tempat pemasangan titik lampu diluar bangunan."
+            }] 
+        },
+      "s25": { 
+        "title": "Rumah Adat Luwu", 
+        "type": "equirectangular", 
+        "pitch": 2.94, 
+        "yaw": -11.55,
+        "panorama": "assets/360_images/image25.jpg",
+        "hotSpots": [
+            {   "pitch": 8.76, 
+                "yaw": -2.23, 
+                "type": "info", 
+                "text": "Tiang Bendera" 
+            }]
+        },
+    }
+  });
+
+  // Fungsi untuk menampilkan modal minimap
+  function showMinimap() {
+    document.getElementById('minimapModal').classList.add('active');
+  }
+  function hideMinimap() {
+    document.getElementById('minimapModal').classList.remove('active');
+  }
+
+  // === Menampilkan koordinat pitch dan yaw saat panorama di-klik ===
+  const panoramaEl = document.getElementById('panorama');
+  const coordDiv = document.createElement('div');
+  coordDiv.className = 'coord-hint';
+  coordDiv.textContent = 'Klik panorama untuk koordinat';
+  if (panoramaEl) {
+    panoramaEl.appendChild(coordDiv);
+  } else {
+    document.body.appendChild(coordDiv);
+  }
+  const toggleBtn = document.getElementById('toggleDragBtn');
+  const viewerContainer = typeof viewer.getContainer === 'function'
+    ? viewer.getContainer()
+    : panoramicFallback();
+
+  let dragEnabled = true;
+
+  function panoramicFallback() {
+    return panoramaEl.querySelector('.pnlm-container') || panoramaEl;
+  }
+
+  function setCoordHint(message) {
+    coordDiv.textContent = message;
+  }
+
+  function showCoords(event) {
+    const coords = viewer.mouseEventToCoords(event);
+    if (coords && Number.isFinite(coords.yaw) && Number.isFinite(coords.pitch)) {
+      coordDiv.textContent = `Yaw: ${coords.yaw.toFixed(2)}, Pitch: ${coords.pitch.toFixed(2)}`;
+    } else {
+      const fallbackYaw = typeof viewer.getYaw === 'function' ? viewer.getYaw() : NaN;
+      const fallbackPitch = typeof viewer.getPitch === 'function' ? viewer.getPitch() : NaN;
+      if (Number.isFinite(fallbackYaw) && Number.isFinite(fallbackPitch)) {
+        coordDiv.textContent = `Yaw: ${fallbackYaw.toFixed(2)}, Pitch: ${fallbackPitch.toFixed(2)}`;
+      } else {
+        setCoordHint('Tidak dapat membaca koordinat');
+      }
+    }
+  }
+
+  function handlePointer(event) {
+    if (!dragEnabled) {
+      showCoords(event);
+      event.stopPropagation();
+      event.preventDefault();
+    }
+  }
+
+  function handleScroll(event) {
+    if (!dragEnabled) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+  }
+
+  const wheelListenerOptions = { capture: true, passive: false };
+
+  function disableDrag() {
+    dragEnabled = false;
+    panoramaEl.style.cursor = 'pointer';
+    viewerContainer.style.cursor = 'pointer';
+    viewerContainer.addEventListener('mousedown', handlePointer, true);
+    viewerContainer.addEventListener('touchstart', handlePointer, true);
+    viewerContainer.addEventListener('click', handlePointer, true);
+    viewerContainer.addEventListener('touchend', handlePointer, true);
+    viewerContainer.addEventListener('wheel', handleScroll, wheelListenerOptions);
+    toggleBtn.textContent = 'Aktifkan Drag';
+    setCoordHint('Mode koordinat aktif — klik panorama');
+  }
+
+  function enableDrag() {
+    dragEnabled = true;
+    panoramaEl.style.cursor = 'grab';
+    viewerContainer.style.cursor = 'grab';
+    viewerContainer.removeEventListener('mousedown', handlePointer, true);
+    viewerContainer.removeEventListener('touchstart', handlePointer, true);
+    viewerContainer.removeEventListener('click', handlePointer, true);
+    viewerContainer.removeEventListener('touchend', handlePointer, true);
+    viewerContainer.removeEventListener('wheel', handleScroll, wheelListenerOptions);
+    toggleBtn.textContent = 'Nonaktifkan Drag';
+    setCoordHint('Klik panorama untuk koordinat');
+  }
+
+  toggleBtn.onclick = function() {
+    if (dragEnabled) {
+      disableDrag();
+    } else {
+      enableDrag();
+    }
+  };
+
+  // Set cursor awal dan pesan bawaan
+  enableDrag();
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.hotspot-alert.is-open').forEach((node) => node.classList.remove('is-open'));
+  });
+</script>
+
+</body>
+</html>
